@@ -537,11 +537,11 @@ def interpolate(z_target, z_src, fz_src, axis=-1, rising=None,
         out_chunks[axis] = z_target.shape[axis]
 
     # Ensure `fz_src` is not chunked along `axis`.
-    fz_src = fz_src.rechunk(in_chunks)
+    fz_src = fz_src.chunk(in_chunks)
 
     # Ensure z_src is a dask array with the correct chunks.
     if isinstance(z_src, da.Array):
-        z_src = z_src.rechunk(in_chunks)
+        z_src = z_src.chunk(in_chunks)
     else:
         z_src = da.asarray(z_src, chunks=in_chunks)
 
@@ -554,7 +554,7 @@ def interpolate(z_target, z_src, fz_src, axis=-1, rising=None,
 
     # Ensure z_target is a dask array with the correct chunks
     if isinstance(z_target, da.Array):
-       z_target = z_target.rechunk(out_chunks)
+       z_target = z_target.chunk(out_chunks)
     else:
        z_target = da.asarray(z_target, chunks=out_chunks)
 
